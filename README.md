@@ -32,10 +32,12 @@ commented for readers who don't know Rust.
 
 ## Screenshots
 
-![Landing page](screenshots/landing.png)
-![Step 1 with category filters](screenshots/step-1-filters.png)
-![Progress saved](screenshots/saved.png)
-![Resumed on step 2](screenshots/resumed.png)
+![Landing page: start a new intake or paste a code to resume](screenshots/1-landing.png)
+![Step 1: topics with category filters](screenshots/2-step1.png)
+![Step 1: filtered by category, selection summary and autosave ("Saved ✓")](screenshots/3-step1-filters-saved.png)
+![Step 1: filters and buttons stay visible while scrolling](screenshots/4-step1-sticky-filters.png)
+![Step 2: age, saved](screenshots/5-step2-age.png)
+![Skip & do later: progress saved, with the code to resume](screenshots/6-progress-saved.png)
 
 ## About this submission
 
