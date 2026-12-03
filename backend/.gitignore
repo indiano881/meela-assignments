@@ -1,1 +1,6 @@
 /target
+CLAUDE.MD
+davide.md
+# Built frontend (npm run build in ../frontend)
+/www/*
+!/www/favicon.ico
