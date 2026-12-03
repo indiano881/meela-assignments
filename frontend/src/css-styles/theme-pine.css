@@ -1,0 +1,30 @@
+/* Pine "calm" theme (STYLE_GUIDE.md Part 2), for comparing with the rose theme.
+   Turn it on or off with one line in src/index.tsx, right after './index.css':
+     import './theme-pine.css';
+
+   Tailwind v4 classes read CSS variables at runtime (bg-rose-700 means
+   background: var(--color-rose-700)). This file redefines those variables, so
+   the same classes in home.tsx show pine instead of rose. These rules are not
+   in a layer, so they win over the @theme values in index.css. */
+:root {
+  /* Primary action: Meela pine */
+  --color-rose-700: #06332B; /* Start button, wordmark */
+  --color-rose-800: #2E554E; /* primary hover, secondary button text */
+
+  /* Secondary button and focus */
+  --color-rose-100: #EEF3F1; /* sage surface: Continue button */
+  --color-rose-200: #DCE5E2; /* Continue hover */
+  --color-rose-500: #8FB3AA; /* focus ring */
+
+  /* Green-tinted neutrals */
+  --color-neutral-50: #FAF6F2;  /* page background (same ivory) */
+  --color-neutral-200: #DCE5E2; /* divider */
+  --color-neutral-500: #7F918C; /* input border */
+  --color-neutral-600: #5B6B67; /* muted text */
+  --color-neutral-900: #1F2A28; /* body text */
+}
+
+/* Headings in Meela burgundy, used sparingly */
+h1 {
+  color: #6B1F2C;
+}

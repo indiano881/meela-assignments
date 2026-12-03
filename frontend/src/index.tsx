@@ -1,6 +1,7 @@
 /* @refresh reload */
 import 'solid-devtools';
-import './index.css';
+import './css-styles/index.css';
+//import './theme-pine.css'; uncomment in case you would lie ot test the pine calm tree color palette
 
 import { render } from 'solid-js/web';
 
