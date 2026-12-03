@@ -1,5 +1,7 @@
-import { createSignal } from 'solid-js';
+import { createSignal, Show } from 'solid-js';
 import { useNavigate } from '@solidjs/router';
+
+import { createIntake } from '../api';
 
 export default function Home() {
   // Like React's useNavigate: call it in the component body, not inside a handler.
@@ -8,8 +10,20 @@ export default function Home() {
   // Like useState, but code is a getter function: read it as code().
   const [code, setCode] = createSignal('');
 
-  // TODO: replace with POST /api/intakes once the backend endpoint exists.
-  const start = () => navigate(`/form/${crypto.randomUUID()}`);
+  // Start = ask the backend to create the intake (POST); the DB row exists from the first click.
+  // `starting` disables the button so a double click can't create two intakes.
+  const [starting, setStarting] = createSignal(false);
+  const [startError, setStartError] = createSignal(false);
+  const start = async () => {
+    setStarting(true);
+    setStartError(false);
+    try {
+      navigate(`/form/${await createIntake()}`);
+    } catch {
+      setStartError(true);
+      setStarting(false);
+    }
+  };
 
   const resume = (e: SubmitEvent) => {
     e.preventDefault();
@@ -30,10 +44,16 @@ export default function Home() {
       <button
         type="button"
         onClick={start}
-        class="mt-8 h-12 rounded-full bg-rose-700 px-6 font-semibold text-white hover:bg-rose-800"
+        disabled={starting()}
+        class="mt-8 h-12 rounded-full bg-rose-700 px-6 font-semibold text-white hover:bg-rose-800 disabled:opacity-60"
       >
-        Start intake
+        {starting() ? 'Starting…' : 'Start intake'}
       </button>
+      <Show when={startError()}>
+        <p class="mt-3 text-sm text-[#A2412C]">
+          We couldn't start your form. Please try again in a moment.
+        </p>
+      </Show>
 
       <hr class="my-8 border-neutral-200" />
 
