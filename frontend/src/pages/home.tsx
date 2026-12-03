@@ -1,8 +1,62 @@
-// Placeholder: will create a new intake session via the API and redirect to /form/:id.
+import { createSignal } from 'solid-js';
+import { useNavigate } from '@solidjs/router';
+
 export default function Home() {
+  // Like React's useNavigate: call it in the component body, not inside a handler.
+  const navigate = useNavigate();
+
+  // Like useState, but code is a getter function: read it as code().
+  const [code, setCode] = createSignal('');
+
+  // TODO: replace with POST /api/intakes once the backend endpoint exists.
+  const start = () => navigate(`/form/${crypto.randomUUID()}`);
+
+  const resume = (e: SubmitEvent) => {
+    e.preventDefault();
+    navigate(`/form/${code().trim()}`);
+  };
+
   return (
-    <section>
-      <h1 class="text-2xl font-bold">Client intake</h1>
+    <section class="rounded-2xl bg-white p-10 shadow-card">
+      <p class="font-heading text-3xl font-medium text-rose-700">meela</p>
+
+      <h1 class="mt-8 font-heading text-[32px] leading-tight font-medium">
+        Let's get to know you
+      </h1>
+      <p class="mt-3 text-neutral-600">
+        It takes about 5 minutes. You can stop and come back any time.
+      </p>
+
+      <button
+        type="button"
+        onClick={start}
+        class="mt-8 h-12 rounded-full bg-rose-700 px-6 font-semibold text-white hover:bg-rose-800"
+      >
+        Start intake
+      </button>
+
+      <hr class="my-8 border-neutral-200" />
+
+      <form onSubmit={resume}>
+        <label for="code" class="font-medium">
+          Already started? Paste your code
+        </label>
+        <div class="mt-2 flex gap-3">
+          <input
+            id="code"
+            value={code()}
+            onInput={(e) => setCode(e.currentTarget.value)}
+            placeholder="e.g. 3f2b…"
+            class="h-12 flex-1 rounded-xl border-[1.5px] border-neutral-500 bg-white px-4 outline-none focus:border-rose-700 focus:ring-3 focus:ring-rose-500/40"
+          />
+          <button
+            type="submit"
+            class="h-12 rounded-full bg-rose-100 px-6 font-semibold text-rose-800 hover:bg-rose-200"
+          >
+            Continue
+          </button>
+        </div>
+      </form>
     </section>
   );
 }

@@ -1,13 +1,34 @@
 @import 'tailwindcss';
 
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
+/* Meela "muted rose" tokens (STYLE_GUIDE.md Part 3).
+   Names follow Tailwind's convention, so they become classes:
+   bg-rose-700, text-neutral-600, font-heading, shadow-card, ... */
+@theme {
+  --color-rose-50: #FBF3F4;
+  --color-rose-100: #F7E4E6;
+  --color-rose-200: #F0CDD1;
+  --color-rose-300: #E8B4BA;
+  --color-rose-400: #D8949C;
+  --color-rose-500: #C17680;
+  --color-rose-600: #A35A65;
+  --color-rose-700: #85444F;
+  --color-rose-800: #6A3640;
+  --color-rose-900: #4A2329;
 
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
+  --color-neutral-0: #FFFFFF;
+  --color-neutral-50: #FAF6F2;
+  --color-neutral-100: #F3EDE8;
+  --color-neutral-200: #E6DDD7;
+  --color-neutral-500: #8A7D78;
+  --color-neutral-600: #6B5E5A;
+  --color-neutral-900: #2A2220;
+
+  --font-heading: "Fraunces", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(42 34 32 / 0.05), 0 8px 24px rgb(42 34 32 / 0.04);
+}
+
 @layer base {
   *,
   ::after,
@@ -15,5 +36,13 @@
   ::backdrop,
   ::file-selector-button {
     border-color: var(--color-gray-200, currentcolor);
+  }
+
+  body {
+    background-color: var(--color-neutral-50);
+    color: var(--color-neutral-900);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.6;
   }
 }
